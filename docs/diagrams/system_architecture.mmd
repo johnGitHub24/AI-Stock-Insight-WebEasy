@@ -1,0 +1,35 @@
+%% AI Stock Insight WebEasy 系統架構圖
+graph TB
+    subgraph Frontend["Frontend Layer"]
+        STREAMLIT[Streamlit UI<br/>Dashboard 圖表報告頁面]
+    end
+    
+    subgraph Backend["Backend Application Layer"]
+        DJANGO[Django Framework<br/>使用者管理 Login Auth<br/>後台管理 Admin ORM Database Models<br/>REST API Web Page]
+    end
+    
+    subgraph AIService["AI Service Layer"]
+        FASTAPI[FastAPI<br/>模型推論 API<br/>LLM Insight Engine<br/>技術指標 API]
+    end
+    
+    subgraph DataLayer["Data Layer"]
+        DATABASE[Postgres MySQL SQLite<br/>股票資料 新聞資料<br/>技術指標 模型結果記錄]
+    end
+    
+    %% 連接關係
+    STREAMLIT -->|REST API| DJANGO
+    DJANGO -->|Internal API Call| FASTAPI
+    DJANGO -->|ORM| DATABASE
+    FASTAPI -->|Read Data| DATABASE
+    
+    %% 樣式定義
+    classDef frontendStyle fill:#667eea,stroke:#764ba2,stroke-width:3px,color:#fff
+    classDef backendStyle fill:#2ca02c,stroke:#1b5e20,stroke-width:3px,color:#fff
+    classDef aiStyle fill:#ff6b6b,stroke:#c92a2a,stroke-width:3px,color:#fff
+    classDef dataStyle fill:#feca57,stroke:#ff9ff3,stroke-width:3px,color:#000
+    
+    class STREAMLIT frontendStyle
+    class DJANGO backendStyle
+    class FASTAPI aiStyle
+    class DATABASE dataStyle
+

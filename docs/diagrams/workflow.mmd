@@ -1,0 +1,46 @@
+%% AI Stock Insight WebEasy 工作流程圖
+flowchart TD
+    Start([使用者開啟 Dashboard]) --> CheckAPI{檢查 API 服務狀態}
+    
+    CheckAPI -->|Django 離線| Error1[顯示錯誤訊息]
+    CheckAPI -->|FastAPI 離線| Error2[顯示警告訊息]
+    CheckAPI -->|服務正常| SelectStock[選擇股票]
+    
+    SelectStock --> FetchData[從 Django API 取得股票資料]
+    FetchData --> StockData[股票基本資料 股價歷史 技術指標]
+    
+    StockData --> DisplayChart[顯示股價走勢圖]
+    StockData --> DisplayTable[顯示資料表格]
+    StockData --> DisplayStats[顯示統計資訊]
+    
+    DisplayChart --> UserAction{使用者操作}
+    DisplayTable --> UserAction
+    DisplayStats --> UserAction
+    
+    UserAction -->|點擊預測按鈕| CallFastAPI[呼叫 FastAPI 股票預測 API]
+    UserAction -->|選擇不同股票| SelectStock
+    UserAction -->|查看其他資料| FetchData
+    
+    CallFastAPI --> FastAPIProcess[FastAPI 處理 模型推論]
+    FastAPIProcess --> PredictionResult[預測結果 價格預測 信心度]
+    
+    PredictionResult --> SaveToDB[儲存預測結果 到資料庫]
+    SaveToDB --> DisplayPrediction[顯示預測結果 在 Dashboard]
+    
+    DisplayPrediction --> End([完成])
+    Error1 --> End
+    Error2 --> End
+    
+    %% 樣式
+    classDef startEndClass fill:#e3f2fd,stroke:#1976d2,stroke-width:3px
+    classDef processClass fill:#f1f8e9,stroke:#558b2f,stroke-width:2px
+    classDef dataClass fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    classDef apiClass fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+    classDef errorClass fill:#ffebee,stroke:#c62828,stroke-width:2px
+    
+    class Start,End startEndClass
+    class SelectStock,FetchData,DisplayChart,DisplayTable,DisplayStats,UserAction processClass
+    class StockData,PredictionResult dataClass
+    class CallFastAPI,FastAPIProcess,SaveToDB apiClass
+    class Error1,Error2 errorClass
+

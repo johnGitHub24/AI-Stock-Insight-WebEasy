@@ -1,0 +1,81 @@
+%% AI Stock Insight WebEasy 模組結構圖
+graph TB
+    subgraph Root["AI Stock Insight WebEasy"]
+        Backend["backend/<br/>Django 後端"]
+        API["api/<br/>FastAPI AI 服務"]
+        Frontend["frontend/<br/>Streamlit Dashboard"]
+        Docs["docs/<br/>文件"]
+    end
+    
+    subgraph BackendModules["Django 後端模組"]
+        Config["config/<br/>Django 設定"]
+        UsersApp["apps/users/<br/>使用者管理"]
+        StocksApp["apps/stocks/<br/>股票管理"]
+        APIIntegration["apps/api/<br/>API 整合"]
+        Management["management/commands/<br/>管理命令"]
+    end
+    
+    subgraph UsersAppDetail["users 模組"]
+        UserModel["models.py<br/>User 模型"]
+        UserViews["views.py<br/>註冊/登入 API"]
+        UserSerializers["serializers.py<br/>資料序列化"]
+        UserAdmin["admin.py<br/>後台管理"]
+    end
+    
+    subgraph StocksAppDetail["stocks 模組"]
+        StockModels["models.py<br/>Stock/Price/Indicator/Prediction"]
+        StockViews["views.py<br/>REST API"]
+        StockSerializers["serializers.py<br/>資料序列化"]
+        StockServices["services.py<br/>業務邏輯"]
+        StockAdmin["admin.py<br/>後台管理"]
+    end
+    
+    subgraph APIModules["FastAPI 模組"]
+        APIMain["main.py<br/>主程式"]
+        APIUtils["utils.py<br/>工具函數 技術指標計算"]
+    end
+    
+    subgraph FrontendModules["Streamlit 模組"]
+        StreamlitApp["app.py<br/>Dashboard 主程式"]
+    end
+    
+    Root --> Backend
+    Root --> API
+    Root --> Frontend
+    Root --> Docs
+    
+    Backend --> Config
+    Backend --> UsersApp
+    Backend --> StocksApp
+    Backend --> APIIntegration
+    Backend --> Management
+    
+    UsersApp --> UserModel
+    UsersApp --> UserViews
+    UsersApp --> UserSerializers
+    UsersApp --> UserAdmin
+    
+    StocksApp --> StockModels
+    StocksApp --> StockViews
+    StocksApp --> StockSerializers
+    StocksApp --> StockServices
+    StocksApp --> StockAdmin
+    
+    API --> APIMain
+    API --> APIUtils
+    
+    Frontend --> StreamlitApp
+    
+    %% 樣式
+    classDef rootClass fill:#667eea,stroke:#764ba2,stroke-width:3px,color:#fff
+    classDef backendClass fill:#2ca02c,stroke:#1b5e20,stroke-width:2px,color:#fff
+    classDef apiClass fill:#ff6b6b,stroke:#c92a2a,stroke-width:2px,color:#fff
+    classDef frontendClass fill:#4ecdc4,stroke:#2d8659,stroke-width:2px,color:#fff
+    classDef moduleClass fill:#feca57,stroke:#ff9ff3,stroke-width:2px,color:#000
+    
+    class Root rootClass
+    class Backend,Config,UsersApp,StocksApp,APIIntegration,Management backendClass
+    class API,APIMain,APIUtils apiClass
+    class Frontend,StreamlitApp frontendClass
+    class UserModel,UserViews,UserSerializers,UserAdmin,StockModels,StockViews,StockSerializers,StockServices,StockAdmin moduleClass
+

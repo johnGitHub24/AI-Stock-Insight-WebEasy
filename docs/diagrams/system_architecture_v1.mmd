@@ -1,0 +1,57 @@
+%% AI Stock Insight WebEasy 系統架構圖（V1.0）
+%% 專注於 Web 層的架構設計
+
+graph TB
+    subgraph Frontend["🎨 Frontend Layer"]
+        STREAMLIT["Streamlit UI<br/>📊 Dashboard<br/>📈 圖表 / 報告頁面"]
+    end
+    
+    subgraph Backend["⚙️ Backend Application Layer"]
+        DJANGO["Django Framework<br/>🔐 使用者管理 / Login / Auth<br/>👨‍💼 後台管理 Admin<br/>📋 任務狀態查詢 / 記錄<br/>🗄️ ORM + Database Models<br/>🌐 Web Page 公司面試展示用"]
+    end
+    
+    subgraph AIService["🤖 AI Service Layer"]
+        FASTAPI["FastAPI<br/>🧠 模型推論 API<br/>💡 LLM Insight Engine<br/>📊 技術指標 API"]
+    end
+    
+    subgraph DataLayer["💾 Data Layer"]
+        DATABASE["Postgres / MySQL / SQLite<br/>📈 股票資料<br/>📰 新聞資料<br/>📊 技術指標<br/>🤖 模型結果 / 記錄"]
+    end
+    
+    %% 連接關係
+    STREAMLIT -->|REST API| DJANGO
+    DJANGO -->|Internal API Call HTTP| FASTAPI
+    DJANGO -->|ORM| DATABASE
+    FASTAPI -->|Read| DATABASE
+    
+    %% 樣式定義
+    classDef frontendStyle fill:#667eea,stroke:#764ba2,stroke-width:3px,color:#fff
+    classDef backendStyle fill:#2ca02c,stroke:#1b5e20,stroke-width:3px,color:#fff
+    classDef aiStyle fill:#ff6b6b,stroke:#c92a2a,stroke-width:3px,color:#fff
+    classDef dataStyle fill:#feca57,stroke:#ff9ff3,stroke-width:3px,color:#000
+    
+    class STREAMLIT frontendStyle
+    class DJANGO backendStyle
+    class FASTAPI aiStyle
+    class DATABASE dataStyle
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
